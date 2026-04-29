@@ -335,6 +335,13 @@ body {
   animation: float 3s ease-in-out infinite;
 }
 
+.floating-card img {
+    width: 300px;      /* size adjust করতে পারো */
+    height: 300px;
+    border-radius: 50%; /* circle photo */
+    object-fit: cover;
+    box-shadow: 0 55px 15px rgba(22, 16, 56, 0.2);
+}
 @keyframes float {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-20px); }
@@ -508,95 +515,209 @@ body {
   color: var(--text-secondary);
 }
 
-/* Projects Section */
-.projects {
-  padding: 5rem 0;
-}
 
-.projects-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-  gap: 2rem;
-}
+    .projects {
+      padding: 5rem 0;
+      position: relative;
+    }
 
-.project-card {
-  background: var(--bg-card);
-  border-radius: 20px;
-  overflow: hidden;
-  border: 1px solid var(--border-color);
-  transition: all 0.3s ease;
-}
+    /* section header styling */
+    .section-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
 
-.project-card:hover {
-  transform: translateY(-10px);
-  border-color: var(--accent-primary);
-}
+    .section-tag {
+      display: inline-block;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 600;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(139, 92, 246, 0.1));
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      color: var(--accent-primary);
+      margin-bottom: 1rem;
+      border: 1px solid rgba(99, 102, 241, 0.3);
+    }
 
-.project-image {
-  height: 200px;
-  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, #e2e8f0, #cbd5e6);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
 
-.project-overlay {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.5);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
+    .gradient-text {
+      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
 
-.project-card:hover .project-overlay {
-  opacity: 1;
-}
+    .section-divider {
+      width: 80px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+      margin: 0 auto;
+      border-radius: 3px;
+    }
 
-.project-overlay i {
-  font-size: 3rem;
-  color: white;
-}
+    /* project grid layout */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: 2rem;
+    }
 
-.project-demo-badge {
-  position: absolute;
-  top: 1rem;
-  right: 1rem;
-  background: rgba(0, 0, 0, 0.7);
-  padding: 0.3rem 0.8rem;
-  border-radius: 50px;
-  font-size: 0.75rem;
-}
+    /* project card */
+    .project-card {
+      background: var(--bg-card);
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      transition: all 0.3s ease-in-out;
+      backdrop-filter: blur(0px);
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2);
+    }
 
-.project-info {
-  padding: 1.5rem;
-}
+    .project-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--accent-primary);
+      box-shadow: 0 20px 30px -12px rgba(99, 102, 241, 0.25);
+    }
 
-.project-info h3 {
-  margin-bottom: 0.5rem;
-}
+    /* ----- IMAGE ADJUSTMENT: fixed sizing, object-fit cover & proper display ----- */
+    .project-image {
+      height: 220px;
+      background: linear-gradient(135deg, #1e1f2c, #0b0d18);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;        /* ensures no overflow of image corners */
+    }
 
-.project-info p {
-  color: var(--text-secondary);
-  margin-bottom: 1rem;
-}
+    /* Image styling — perfect fit, responsive, no distortion */
+    .project-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;       /* ensures image covers the area without stretching */
+      display: block;
+      transition: transform 0.5s ease;
+    }
 
-.project-tech {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
+    .project-card:hover .project-image img {
+      transform: scale(1.03);
+    }
 
-.project-tech span {
-  background: rgba(99, 102, 241, 0.1);
-  padding: 0.2rem 0.6rem;
-  border-radius: 50px;
-  font-size: 0.75rem;
-}
+    /* gradient overlay + icon on hover */
+    .project-overlay {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(2px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      z-index: 2;
+    }
+
+    .project-card:hover .project-overlay {
+      opacity: 1;
+    }
+
+    .project-overlay i {
+      font-size: 3rem;
+      color: white;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+      background: rgba(99,102,241,0.7);
+      width: 60px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 60px;
+      transition: transform 0.2s;
+    }
+
+    .project-card:hover .project-overlay i {
+      transform: scale(1.05);
+    }
+
+    /* demo badge (corner) */
+    .project-demo-badge {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: rgba(10, 12, 21, 0.85);
+      backdrop-filter: blur(6px);
+      padding: 0.3rem 0.9rem;
+      border-radius: 50px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      color: #e2e8f0;
+      border: 1px solid rgba(99, 102, 241, 0.5);
+      z-index: 3;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+
+    /* card info part */
+    .project-info {
+      padding: 1.5rem;
+    }
+
+    .project-info h3 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      margin-bottom: 0.65rem;
+      letter-spacing: -0.2px;
+      background: linear-gradient(135deg, #f1f5f9, #cbd5e1);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .project-info p {
+      color: var(--text-secondary);
+      margin-bottom: 1.2rem;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    /* tech stack chips */
+    .project-tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .project-tech span {
+      background: rgba(99, 102, 241, 0.12);
+      padding: 0.25rem 0.75rem;
+      border-radius: 30px;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.2px;
+      color: #b9c3e6;
+      border: 0.5px solid rgba(99, 102, 241, 0.3);
+      transition: all 0.2s;
+    }
+
+    .project-tech span:hover {
+      background: rgba(99, 102, 241, 0.25);
+      color: white;
+      border-color: var(--accent-primary);
+    }
+
+   
 
 /* Achievements */
 .achievements {
@@ -756,4 +877,5 @@ body {
 .footer-social a {
   color: var(--text-secondary);
   font-size: 1.2rem;
-  transition: all
+  transition: all;
+}
